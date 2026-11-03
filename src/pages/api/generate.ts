@@ -231,6 +231,8 @@ function getAfrofiliateIcon(title: string, tag: string) {
 }
 
 // Afrofiliate Black-owned business affiliate links
+// The legacy tracking host no longer resolves. Re-enable only with verified links.
+const AFROFILIATE_AVAILABLE = false;
 const AFROFILIATE_LINKS = {
   'beautystat': 'https://www.arjdj2msd.com/7LKLK3/QWRG9C/',
   'furi-sport': 'https://www.arjdj2msd.com/7LKLK3/R2Z4H6/',
@@ -254,6 +256,7 @@ const AFROFILIATE_CATEGORIES = {
 };
 
 function determineAfrofiliateLink(title: string, tag: string, interests?: string): string | null {
+  if (!AFROFILIATE_AVAILABLE) return null;
   const lowerTitle = title.toLowerCase();
   const lowerTag = tag.toLowerCase();
   const lowerInterests = interests ? interests.toLowerCase() : '';
@@ -589,7 +592,7 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
         link = generateAmazonLink(title, tag);
         icon = getAmazonIcon(tag);
         // Add a note that this is a general suggestion, not specifically Black-owned
-        description += ' (Note: This is a general suggestion. For Black-owned business options, we recommend checking out our Afrofiliate partner brands.)';
+        description += ' (Note: This is a general suggestion. Confirm the brand and seller before buying.)';
         ideas.push({ title, description, tag, link, icon, affiliateType: 'amazon' });
       } else {
         // Amazon for everything else (including wellness, athletics, beauty styles)
@@ -603,7 +606,7 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
     if (ideas.length === 0) {
       // If Black-owned style was selected, suggest Afrofiliate brands
       const isBlackOwnedStyle = styles && styles.includes('black-owned');
-      if (isBlackOwnedStyle) {
+      if (isBlackOwnedStyle && AFROFILIATE_AVAILABLE) {
         ideas.push({
           title: "BeautyStat - Science-Backed Skincare",
           description: "Professional-grade skincare products from a Black-owned cosmetic chemist brand. Perfect for skincare enthusiasts who love science-backed formulations.",

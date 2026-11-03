@@ -77,7 +77,7 @@ ogImageAlt: Illustrated Grandparents Day gift bundle with a family photo frame, 
 
 Grandparents Day is a good excuse to make a small moment feel deliberate. A gift does not need to be expensive. The ones grandparents tend to keep are the things that remind them who gave it, what the family has shared, or when they will get to see you next.
 
-In the United States, National Grandparents Day falls on the first Sunday after Labor Day. In 2026, that is <a href="https://www.timeanddate.com/holidays/us/national-grandparents-day" target="_blank" rel="noopener">Sunday, September 13</a>. If you are shopping for a grandparent who says they do not need anything, start with a family photo, a story, a comfort they will use, or a plan you can do together.
+In the United States, National Grandparents Day falls on the first Sunday in September after Labor Day. In 2026, that was Sunday, September 13. If you are shopping for a grandparent who says they do not need anything, start with a family photo, a story, a comfort they will use, or a plan you can do together.
 
 This list is for gifts from grandchildren of any age. For a larger milestone, see our [80th birthday gift ideas for seniors](/blog/80th-birthday-gift-ideas-seniors/). If your family has just welcomed a baby, our [gifts for new grandparents](/blog/gifts-for-new-grandparents/) has ideas built for that season.
 
@@ -243,7 +243,7 @@ Think about daily life, too. A gift is easier to enjoy when it fits a favorite c
 
 **Make it personal:** Write three questions on the first page, such as “What was your favorite game as a child?” or “What should we always remember about our family?”
 
-**Price range:** $15-$35 <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+**Price range:** $15-$35 <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ## Related Guides
 
@@ -263,7 +263,7 @@ The best Grandparents Day gifts from grandkids combine a personal detail with so
 
 ### When is Grandparents Day in 2026?
 
-National Grandparents Day is Sunday, September 13, 2026. In the United States, it is observed on the first Sunday after Labor Day. The date follows the federal observance described in <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title36-section125" target="_blank" rel="noopener">36 U.S.C. § 125</a>.
+National Grandparents Day was Sunday, September 13, 2026. In the United States, it is observed on the first Sunday in September after Labor Day, as described in [36 U.S.C. § 125](https://www.govinfo.gov/content/pkg/USCODE-2022-title36/html/USCODE-2022-title36.htm).
 
 ### How much should you spend on a Grandparents Day gift?
 

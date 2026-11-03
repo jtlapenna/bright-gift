@@ -213,7 +213,7 @@ For more sleep-focused upgrades, use our [sleep tech gifts that really work](/bl
 
 **Packing tip:** If they like expressive stationery, a Be Rooted planner adds personality without losing function.
 
-**Price Range:** $18-$35 <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+**Price Range:** $18-$35 <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 Our [Be Rooted planners and stationery guide](/blog/be-rooted-planners-stationery/) has more options for students who like desk supplies that feel personal.
 

@@ -151,7 +151,7 @@ For more rest-focused ideas, use our [sleep tech gifts guide](/blog/sleep-tech-g
 
 **Practical tip:** Add a pack of pens or sticky notes so the gift is ready to use on the first week of classes.
 
-**Price Range:** $18-$40 <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+**Price Range:** $18-$40 <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 You can also browse our full [Be Rooted planners and stationery guide](/blog/be-rooted-planners-stationery/).
 

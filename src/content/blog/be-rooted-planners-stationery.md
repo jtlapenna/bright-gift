@@ -123,7 +123,7 @@ If you are building a fuller desk or school bundle, pair this guide with [Gifts 
 - **Best for:** New routines, project cycles, and anyone who hates wasting pages after a missed week
 - **Why it works:** Undated formats are the safest planner gift because the recipient can start immediately. They are flexible enough for freelancers, remote workers, students between terms, or anyone resetting a routine mid-year.
 - **Good gifting angle:** Pair one with sticky tabs or a pen set so it feels like a complete planning upgrade.
-- **Where to shop:** <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted planners</a>
+- **Where to shop:** <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 <figure>
   <img src="/images/blog/be-rooted-planners-stationery/be-rooted-planner-daily.webp" alt="Be Rooted undated planner with uplifting design" style="width:100%; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06);" />
@@ -134,13 +134,13 @@ If you are building a fuller desk or school bundle, pair this guide with [Gifts 
 - **Best for:** Busy professionals, full-course-load students, and anyone who wants more structure
 - **Why it works:** Daily layouts are stronger when someone is juggling appointments, deadlines, and to-do lists in one place. They reduce decision fatigue because the format already tells the recipient how to use the page.
 - **Watch for:** These are best for people who already like paper planning. If someone tracks everything digitally, an undated planner or notepad may be safer.
-- **Where to shop:** <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted planners</a>
+- **Where to shop:** <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ### 3. Lined and Spiraled Journals
 - **Best for:** Journalers, writers, gratitude practices, and low-pressure self-care gifts
 - **Why it works:** Journals are easier to gift than rigid planners because they can be used for reflection, note-taking, brainstorming, or morning pages. They also work well when you want something visually thoughtful without guessing someone's exact schedule.
 - **Good gifting angle:** This is a strong lane for birthdays, graduations, and encouragement gifts because it feels personal without being too specific.
-- **Where to shop:** <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted journals</a>
+- **Where to shop:** <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 <figure>
   <img src="/images/blog/be-rooted-planners-stationery/be-rooted-notebook.webp" alt="Be Rooted notebook with reflective prompts and creative pages" style="width:100%; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06);" />
@@ -151,13 +151,13 @@ If you are building a fuller desk or school bundle, pair this guide with [Gifts 
 - **Best for:** Meeting-heavy roles, study sessions, launch planning, and quick task capture
 - **Why it works:** Padfolios and notepads are useful even for people who do not fully commit to planners. They help with weekly priorities, project lists, class notes, or meeting prep without asking the recipient to maintain a whole planning system.
 - **Good gifting angle:** These are especially good for teachers, managers, and coworkers because they feel work-appropriate and easy to use.
-- **Where to shop:** <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted notepads and padfolios</a>
+- **Where to shop:** <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ### 5. Desk Accessories and Add-Ons
 - **Best for:** Building a complete stationery gift set
 - **What to include:** Sticky notes, page tabs, pens, desk pads, and a second notebook for personal or project notes
 - **Why it works:** Accessories make the gift feel finished. They also help you adjust the budget up or down without changing the main product category.
-- **Where to shop:** <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted desk accessories</a>
+- **Where to shop:** <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ## How to Choose the Right Be Rooted Gift
 

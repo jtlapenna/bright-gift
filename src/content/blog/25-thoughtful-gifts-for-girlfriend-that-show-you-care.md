@@ -125,7 +125,6 @@ For girlfriends who already save and revisit photos, this feels more alive than 
 ## Cozy and Self-Care Gifts She Will Actually Use
 
 ### 6. BeautyStat Skincare Set
-<a href="https://www.arjdj2msd.com/7LKLK3/QWRG9C/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop BeautyStat</a>
 **Price Range:** $45-55
 
 If she already cares about skincare, a science-backed set feels more thoughtful than a random beauty sampler. This is a good fit when you want the gift to read as "I pay attention" instead of "I guessed."
@@ -169,7 +168,7 @@ This is a strong pick for a girlfriend who likes emotionally resonant, discussio
 This combines usefulness with a small personal detail. It works best for readers who already track books, quotes, or thoughts after finishing something they love.
 
 ### 13. Be Rooted Journal or Planner
-<a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+<a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 **Price Range:** $25-35
 
 For a girlfriend who likes stationery, journaling, or intentional planning, this feels more specific than a generic notebook. It also pairs naturally with our full [Be Rooted guide](/blog/be-rooted-planners-stationery/).
@@ -239,7 +238,6 @@ For girlfriends who travel, commute, work events, or spend weekends out and abou
 Choose structure, pockets, and easy-to-clean fabric over anything too trend-driven. This works well for a girlfriend who juggles work, workouts, short trips, or carrying more than one bag at once.
 
 ### 24. Furi Sport Performance Wear
-<a href="https://www.arjdj2msd.com/7LKLK3/R2Z4H6/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Furi Sport</a>
 **Price Range:** $35-85
 
 If she trains regularly or likes functional activewear, this feels supportive instead of random. It is a better gift than generic athleisure when you know movement is part of her identity.

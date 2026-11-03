@@ -96,7 +96,7 @@ If you are shopping for a mom who already buys what she needs, focus on gifts th
 
 Start by deciding whether she would value comfort, personalization, or convenience most this season. Comfort gifts work best for moms who need rest and small indulgences. Personalized gifts win when you want an emotional moment on Christmas morning. Convenience gifts are best for busy moms who appreciate anything that saves time or upgrades a daily habit.
 
-**Supporting resources:** [National Retail Federation holiday spending context](https://nrf.com/media-center/press-releases/2024-holiday-spending-expected-reach-new-record) and [Wirecutter](https://www.nytimes.com/wirecutter/).
+**Supporting resource:** [National Retail Federation holiday spending context](https://nrf.com/media-center/press-releases/2024-holiday-spending-expected-reach-new-record).
 
 ## Decoding What Moms Really Want for Christmas This Holiday Season
 
@@ -154,7 +154,7 @@ The best holiday gifts for moms strike a balance between thoughtfulness and usef
 
 **Practical tip:** Be Rooted offers a variety of planning and journaling products perfect for busy moms who want to stay organized while using products that reflect their values. Their planners are designed with both functionality and inspiration in mind.
 
-**Price Range:** $20-$60 <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+**Price Range:** $20-$60 <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ### Custom Recipe Book with Family Favorites
 
@@ -214,7 +214,7 @@ The best holiday gifts for moms strike a balance between thoughtfulness and usef
 
 **Practical tip:** Furi Sport offers a range of styles and sizes, so consider her preferred activities and fit preferences. Their athletic wear is designed to be versatile enough for various workouts while maintaining comfort and performance.
 
-**Price Range:** $40-$120 <a href="https://www.arjdj2msd.com/7LKLK3/R2Z4H6/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Furi Sport</a>
+**Price Range:** $40-$120
 
 ### Premium Beauty and Skincare Set
 
@@ -230,7 +230,7 @@ The best holiday gifts for moms strike a balance between thoughtfulness and usef
 
 **Practical tip:** BeautyStat products are designed to work for all skin types and can be incorporated into any existing skincare routine. Start with their Universal C Skin Refiner for maximum impact.
 
-**Price Range:** $50-$150 <a href="https://www.arjdj2msd.com/7LKLK3/QWRG9C/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop BeautyStat</a>
+**Price Range:** $50-$150
 
 ### Smart Home Device for Convenience
 
@@ -272,7 +272,7 @@ The best holiday gifts for moms strike a balance between thoughtfulness and usef
 
 **Practical tip:** Endorf products are perfect for moms looking to enhance their wellness routine with natural, adaptogenic support. Their supplements can help with energy, stress management, and overall vitality—all things busy moms need.
 
-**Price Range:** $30-$80 <a href="https://www.arjdj2msd.com/7LKLK3/24D26TB/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Endorf</a>
+**Price Range:** $30-$80
 
 ## Home Upgrades and Decor: Gifts That Enhance Her Space
 

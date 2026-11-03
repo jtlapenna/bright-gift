@@ -232,14 +232,14 @@ For the fan who also plays, trains, coaches, or spends weekends around the field
 
 **Practical tip:** Choose this for an adult player or fitness-focused fan, not someone who only watches matches from the couch.
 
-**Price Range:** $35-$85 <a href="https://www.arjdj2msd.com/7LKLK3/R2Z4H6/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Furi Sport</a>
+**Price Range:** $35-$85
 
 ### 18. Endorf Wellness Support
 Long tournament weeks can mean late matches, early workdays, travel, and a lot of screen time. A wellness gift from Endorf fits the fan who already likes supplements, recovery routines, or natural wellness products, especially when paired with a reusable water bottle or match-day snack kit.
 
 **Practical tip:** This is best for an adult recipient who already buys wellness products. Skip supplements for kids or anyone whose health preferences you do not know.
 
-**Price Range:** $30-$80 <a href="https://www.arjdj2msd.com/7LKLK3/24D26TB/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Endorf</a>
+**Price Range:** $30-$80
 
 ## Collector, Reader, and Hard-to-Shop-For Fan Gifts
 

@@ -196,14 +196,14 @@ The gift does not need to announce that it was last minute. Add one sentence tha
 
 **Practical tip:** If she is between routines, choose an undated planner or journal instead of a rigid dated format. See our [Be Rooted planner guide](/blog/be-rooted-planners-stationery/) for more format help.
 
-**Price Range:** $16-$35 <a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+**Price Range:** $16-$35 <a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 
 ### 14. BeautyStat Skincare Set
 **Why it's great:** BeautyStat works as a Mother's Day gift when she enjoys skincare and would appreciate a polished upgrade. It feels more specific than a random bath basket.
 
 **Practical tip:** Skincare is best for moms who already like beauty products. If she is scent-sensitive or minimalist, choose the tea, robe, or photo route instead.
 
-**Price Range:** $30-$90 <a href="https://www.arjdj2msd.com/7LKLK3/QWRG9C/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop BeautyStat</a>
+**Price Range:** $30-$90
 
 ### 15. Indoor Herb Garden Kit
 **Why it's great:** An herb garden kit is a good last-minute gift for moms who cook, garden, or like greenery in the kitchen.

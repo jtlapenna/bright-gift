@@ -137,7 +137,6 @@ This is a low-effort luxury that improves something she already uses every day. 
 A robe is one of the best Mother's Day gifts when you want comfort without leaning too hard into generic spa clichés. Neutral colors and washable fabrics make this a safer gift than anything too ornate or trendy.
 
 ### 8. BeautyStat Skincare Set
-<a href="https://www.arjdj2msd.com/7LKLK3/QWRG9C/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop BeautyStat</a>
 **Price Range:** $45-120
 If she actually enjoys skincare, a science-backed set can feel more thoughtful than a random beauty sampler. This works best for the mom who likes useful upgrades and already has a routine she enjoys.
 
@@ -159,7 +158,7 @@ Tea is a clean, flexible Mother's Day gift because it fits both everyday routine
 ## Gifts for Moms With Favorite Routines and Hobbies
 
 ### 12. Be Rooted Planner or Journal Set
-<a href="https://www.arjdj2msd.com/7LKLK3/R74QP1/" class="afrofiliate-link" target="_blank" rel="noopener sponsored">Shop Be Rooted</a>
+<a href="https://www.amazon.com/s?k=Be+Rooted+planner+stationery&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Search Amazon for Be Rooted stationery</a>
 **Price Range:** $18-40
 This is a strong fit for moms who genuinely enjoy planning, journaling, or beautiful desk tools. It feels more personal than generic office supplies and pairs naturally with the full [Be Rooted guide](/blog/be-rooted-planners-stationery/).
 
