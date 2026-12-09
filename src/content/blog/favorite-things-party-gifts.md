@@ -4,7 +4,6 @@ description: "Ideas for a favorite things gift exchange, with per-gift budgets, 
 date: '2026-12-09'
 status: published
 draft: false
-sitemap: false
 metaTitle: "Favorite Things Party Gifts for $10, $15 & $25 Budgets"
 metaDescription: "Find 12 favorite things party gifts for $10, $15, or $25 budgets. See what three copies cost, what to grab locally, and how to make each gift feel personal."
 keywords:

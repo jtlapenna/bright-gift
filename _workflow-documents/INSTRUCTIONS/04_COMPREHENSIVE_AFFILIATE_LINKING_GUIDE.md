@@ -397,6 +397,7 @@ affiliateLinks:
 - **Quality Over Commission:** Choose best products, not highest-paying affiliates
 - **Natural Integration:** Links should feel helpful, never forced or salesy
 - **Platform Appropriateness:** Use the platform that makes most sense for each product
+- **Coverage by Gift:** Give each shoppable gift idea a relevant link from an approved affiliate partner when a suitable listing or search is available. A local-shopping tip or a non-affiliate store link can accompany it. Link each shoppable component of a bundle unless one listing contains the complete bundle. If an eligible item has no suitable affiliate destination, record the reason in the QA notes.
 - **Regular Testing:** Ensure all affiliate links work and lead to relevant products
 - **CRITICAL: Only Link to Purchasable Items:** Never link to subscriptions, streaming services, experiences, or services that cannot be purchased through the platform
 
@@ -437,6 +438,7 @@ When you want to suggest experiences or services that can't be affiliate linked:
 ## 📋 **Quality Checklist**
 
 ### **Before Publishing Content with Affiliate Links**
+- [ ] Walk every gift idea in the rendered post, including bundle components. Verify each has a relevant affiliate link or a documented reason for the omission. Check coverage even when every existing link passes format checks.
 - [ ] **SAFEGUARD CHECK:** All affiliate links lead to physical, purchasable products
 - [ ] **NO unachievable links:** No apps, experiences, services, or memberships
 - [ ] **NO subscriptions/streaming services:** No Netflix, Spotify, meditation apps, etc.
