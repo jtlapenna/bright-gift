@@ -82,13 +82,19 @@ Pick one that can get to the bottom of a peanut butter jar or scoop the last bit
 
 Bring the small game you pull out when dinner is over and nobody’s ready to go home. Pick something with quick rounds and rules you can explain at the table. A copy of [classic UNO](https://www.target.com/p/-/A-17070411) or a standard deck with your favorite two-player game written on a card both fit the idea.
 
+<a href="https://www.amazon.com/s?k=Mattel+UNO+original+card+game&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">UNO on Amazon</a>
+
 ### 3. A box of your favorite tea
 
 Choose one flavor you’d happily drink yourself, like peppermint after dinner or a strong black tea with milk. A sealed box gives each recipient the ingredients and brewing directions. If you’re unsure about the group’s preferences, make it a caffeine-free tea or choose one of the non-food gifts below.
 
+<a href="https://www.amazon.com/s?k=peppermint+herbal+tea+bags+20+count&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Peppermint tea on Amazon</a>
+
 ### 4. Flaky finishing salt
 
 A small box or tin is plenty. Include two things you actually put it on, such as buttered toast and chocolate chip cookies. Look for flakes if the finishing crunch is the reason you love it. A sealed package also travels better than salt poured into a decorative bag.
+
+<a href="https://www.amazon.com/s?k=Maldon+sea+salt+flakes+8.5+oz&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Flaky sea salt on Amazon</a>
 
 ## Favorite things party gifts for a $15 cap
 
@@ -102,9 +108,13 @@ Look for a tote that folds into its own pocket so it can live in a coat or work 
 
 Pair a smooth black gel pen with a notebook small enough for a jacket pocket. If the pen you love comes in a multipack, split the pack and check the cost of each finished bundle. On your note, give the pen model and tip size so anyone who likes it can find a refill or another one.
 
+<a href="https://www.amazon.com/s?k=black+gel+pens+0.7mm+multipack&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Gel pens on Amazon</a> <a href="https://www.amazon.com/s?k=pocket+notebooks+3x5+multipack&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Pocket notebooks on Amazon</a>
+
 ### 7. Cocoa and a favorite topping
 
 Pair a small tin of cocoa with individually wrapped marshmallows or a cinnamon stick and your favorite mixing instructions. Leave ingredient labels intact, and bring a non-food pick if you know the group has allergies you can’t easily accommodate. For a quick grocery run, a single boxed cocoa mix also works.
+
+<a href="https://www.amazon.com/s?k=hot+cocoa+mix+canister&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Hot cocoa mix on Amazon</a> <a href="https://www.amazon.com/s?k=cinnamon+sticks+whole+spice&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Cinnamon sticks on Amazon</a>
 
 ### 8. A handheld milk frother
 
@@ -124,13 +134,19 @@ This is a good pick for a group that reads on planes, in bed, or on the couch af
 
 A compact mug is easy to keep at a desk or take on a walk. Look for a lid you can take apart to wash and a shape that’s easy to hold. If your favorite mug only resists splashes, tell people you use it upright so no one drops it into a bag full of papers.
 
+<a href="https://www.amazon.com/s?k=12+oz+stainless+steel+insulated+travel+mug+with+lid&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Travel mugs on Amazon</a>
+
 ### 11. Unscented hand cream and cotton gloves
 
 Pick a small tube you’d keep by the sink and pair it with washable cotton gloves if the budget allows. Unscented is a better fit for a mixed crowd, especially coworkers. Leave the cream in its original packaging so the person who takes it home can read the ingredients.
 
+<a href="https://www.amazon.com/s?k=fragrance+free+hand+cream+tube&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Hand cream on Amazon</a> <a href="https://www.amazon.com/s?k=washable+cotton+moisturizing+gloves&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Cotton gloves on Amazon</a>
+
 ### 12. A puzzle book and a mechanical pencil
 
 Choose a crossword, sudoku, or word-search book you’ve enjoyed, with puzzles the recipient can finish over a cup of coffee. Add a pencil with a good eraser and mark an easy starting page on a removable note. A bookstore is a good place to compare print sizes and difficulty before buying three.
+
+<a href="https://www.amazon.com/s?k=paperback+sudoku+puzzle+book&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Sudoku books on Amazon</a> <a href="https://www.amazon.com/s?k=mechanical+pencils+with+erasers+multipack&tag=bright-gift-20" class="amazon-link" target="_blank" rel="noopener sponsored">Mechanical pencils on Amazon</a>
 
 ## How to shop when the party is tonight
 
