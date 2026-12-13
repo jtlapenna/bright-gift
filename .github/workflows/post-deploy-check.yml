@@ -25,9 +25,12 @@ jobs:
             status=$(curl -s -o /tmp/resp.json -w "%{http_code}" -X POST "${BASE_URL}${CHECK_PATH}" \
               -H 'content-type: application/json' \
               --data '{"recipient":"friend","interests":"books","budget":"25","styles":["book-lover"]}') || true
-            if [[ "$status" == "200" ]]; then
-              echo "Generator healthy (200)."
-              cat /tmp/resp.json | jq -e '.ideas and (.ideas | type=="array")' >/dev/null
+            if [[ "$status" == "200" ]] && jq -e '
+              .ideas | type == "array" and length > 0 and
+              all(.[]; (.title | type == "string" and length > 0) and
+                       (.link | type == "string" and startswith("https://")))
+            ' /tmp/resp.json >/dev/null; then
+              echo "Generator returned gift ideas with shopping links."
               break
             fi
             # If body includes our quota signal, fail immediately (tool unusable)
@@ -45,10 +48,6 @@ jobs:
             fi
             sleep ${INTERVAL_SECONDS}
           done
-
-      - name: Validate response shape
-        run: |
-          jq -e '.ideas and (.ideas | type=="array")' /tmp/resp.json >/dev/null
 
       - name: Prepare failure context
         if: failure()

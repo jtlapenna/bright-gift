@@ -3,6 +3,51 @@ import OpenAI from 'openai';
 
 const ENABLE_GENERATOR_DEBUG = import.meta.env.DEV || process.env.BRIGHT_GIFT_GENERATOR_DEBUG === '1';
 
+type GiftIdea = { title: string; description: string; tag: string };
+
+const giftIdeaFormat = {
+  type: 'json_schema',
+  json_schema: {
+    name: 'gift_ideas',
+    strict: true,
+    schema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['ideas'],
+      properties: {
+        ideas: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['title', 'description', 'tag'],
+            properties: {
+              title: { type: 'string' },
+              description: { type: 'string' },
+              tag: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+  },
+} as const;
+
+function isGiftIdea(value: unknown): value is GiftIdea {
+  if (!value || typeof value !== 'object') return false;
+  const { title, description, tag } = value as Partial<GiftIdea>;
+  return [title, description, tag].every(field => typeof field === 'string' && field.trim() !== '');
+}
+
+function parseGiftIdeas(content: string): GiftIdea[] {
+  try {
+    const ideas: unknown = JSON.parse(content)?.ideas;
+    return Array.isArray(ideas) ? ideas.filter(isGiftIdea) : [];
+  } catch {
+    return [];
+  }
+}
+
 function debugLog(...args: any[]) {
   if (ENABLE_GENERATOR_DEBUG) {
     console.log(...args);
@@ -498,7 +543,8 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
       ...(configuredModel ? [configuredModel] : []),
       ...defaultModels,
     ]));
-    let ideasText = '';
+    let giftIdeas: GiftIdea[] = [];
+    let receivedCompletion = false;
     let lastModelError: any = null;
     debugLog('Starting OpenAI API call with models:', candidateModels);
 
@@ -507,23 +553,33 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
         debugLog(`Trying model: ${model}`);
         const completion = await openai.chat.completions.create({
           model,
+          response_format: giftIdeaFormat,
           messages: [
             { role: 'system', content: 'You are a helpful assistant that suggests thoughtful and creative gift ideas.' },
             { role: 'user', content: prompt },
           ],
         });
-        ideasText = completion.choices[0]?.message?.content?.trim() || '';
-        debugLog(`Model ${model} response length:`, ideasText.length);
-        if (ideasText) {
+        receivedCompletion = true;
+        const choice = completion.choices[0];
+        if (choice?.message?.refusal || choice?.finish_reason === 'content_filter') {
+          return Response.json(
+            { error: 'We couldn’t generate ideas for this request. Try describing the recipient or their interests differently.' },
+            { status: 422 },
+          );
+        }
+        if (choice?.finish_reason !== 'stop') continue;
+        giftIdeas = parseGiftIdeas(choice.message.content ?? '');
+        if (giftIdeas.length) {
           debugLog(`Success with model: ${model}`);
           break;
         }
+        debugLog(`Model ${model} did not return usable gift ideas`);
       } catch (err: any) {
         lastModelError = err;
         debugLog(`Model ${model} failed:`, err.message);
         const msg = (err?.message || '').toLowerCase();
         // Try next model on model errors or 4xx specific to model availability
-        if (msg.includes('model') || msg.includes('not found') || msg.includes('unsupported')) {
+        if (err?.param === 'response_format' || msg.includes('model') || msg.includes('not found') || msg.includes('unsupported')) {
           debugLog(`Trying next model due to model-specific error`);
           continue;
         }
@@ -532,19 +588,21 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
         throw err;
       }
     }
-    if (!ideasText && lastModelError) throw lastModelError;
+    if (!giftIdeas.length) {
+      if (!receivedCompletion && lastModelError) throw lastModelError;
+      console.warn('Gift generator exhausted model fallbacks without usable ideas.');
+      return Response.json(
+        { error: 'We couldn’t put together a list of gifts. Please try again.' },
+        { status: 502 },
+      );
+    }
 
-    debugLog('Raw LLM response (first 2k chars):', ideasText.slice(0, 2000));
-
-    // Parse markdown output into ideas (simple regex for demo)
-    const ideaRegex = /\*\*(\d+\.\s+.+?)\*\*\s+([^_]+)_Tag: ([^_]+)_/g;
-    let match;
     const ideas = [];
 
-    while ((match = ideaRegex.exec(ideasText)) !== null) {
-      const title = match[1].replace(/^\d+\.\s*/, '');
-      let description = match[2].trim();
-      const rawTag = match[3].trim();
+    for (const giftIdea of giftIdeas) {
+      const title = giftIdea.title.trim();
+      let description = giftIdea.description.trim();
+      const rawTag = giftIdea.tag.trim();
       debugLog('Parsed raw tag from LLM before normalization:', rawTag, 'for title:', title);
       const tag = standardizeTag(rawTag);
       debugLog('Normalized tag:', tag);
@@ -553,7 +611,6 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
 
       // Check for Afrofiliate match first (regardless of style selection)
       const afrofiliateLink = determineAfrofiliateLink(title, tag, interests);
-      const amazonLink = generateAmazonLink(title, tag);
 
       // Determine affiliate source based on improved logic
       const affiliateSource = determineAffiliateSource(title, tag, styles, interests);
@@ -599,46 +656,6 @@ export async function POST({ request, locals }: { request: any, locals: any }) {
         link = generateAmazonLink(title, tag);
         icon = getAmazonIcon(tag);
         ideas.push({ title, description, tag, link, icon, affiliateType: 'amazon' });
-      }
-    }
-
-    // Always return an array; fallback if parsing fails
-    if (ideas.length === 0) {
-      // If Black-owned style was selected, suggest Afrofiliate brands
-      const isBlackOwnedStyle = styles && styles.includes('black-owned');
-      if (isBlackOwnedStyle && AFROFILIATE_AVAILABLE) {
-        ideas.push({
-          title: "BeautyStat - Science-Backed Skincare",
-          description: "Professional-grade skincare products from a Black-owned cosmetic chemist brand. Perfect for skincare enthusiasts who love science-backed formulations.",
-          tag: "Skincare",
-          link: AFROFILIATE_LINKS['beautystat'],
-          icon: "Sparkle",
-          affiliateType: "afrofiliate"
-        });
-        ideas.push({
-          title: "Furi Sport - High-Performance Athletic Wear",
-          description: "Stylish, high-performance athletic wear designed for serious athletes. Quality sportswear that combines fashion with function.",
-          tag: "Athletic Wear",
-          link: AFROFILIATE_LINKS['furi-sport'],
-          icon: "SoccerBall",
-          affiliateType: "afrofiliate"
-        });
-        ideas.push({
-          title: "Caribe Coffee - Sustainable Coffee",
-          description: "Ethically sourced, high-quality coffee beans roasted to perfection. Perfect for coffee connoisseurs who appreciate sustainable practices.",
-          tag: "Coffee",
-          link: AFROFILIATE_LINKS['caribe-coffee'],
-          icon: "CookingPot",
-          affiliateType: "afrofiliate"
-        });
-      } else {
-        ideas.push({
-          title: "Sorry, no gift ideas found.",
-          description: "We couldn't parse the AI's response. Please try again or adjust your search.",
-          tag: "",
-          link: "#",
-          icon: "Gift"
-        });
       }
     }
 

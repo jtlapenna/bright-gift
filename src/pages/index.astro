@@ -1335,142 +1335,94 @@ const faqData = {
 			}
 		}
 
-		form.addEventListener('submit', async (event) => {
-			event.preventDefault();
-			// Scroll to results section immediately
-			document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
-			const formData = new FormData(form);
-			const recipient = formData.get('recipient');
-			const interests = formData.get('interests');
-			const budget = formData.get('budget');
-				if (!recipient || !interests || !budget) {
-					resultsContainer.innerHTML = `<p class="text-red-500 text-center" role="alert">Please fill in all required fields.</p>`;
-					return;
-				}
-				trackBrightGiftEvent('gift_generator_start', getGeneratorTrackingContext(recipient, interests, budget));
-				loadingIndicator.classList.remove('hidden');
-				resultsContainer.innerHTML = '';
-				startLoadingAnimation();
+		async function generateIdeas(inputs, isRegeneration = false) {
+			if (loadingInterval) return;
+			const { recipient, interests, budget } = inputs;
+			const trackingContext = {
+				...getGeneratorTrackingContext(recipient, interests, budget),
+				...(isRegeneration ? { is_regeneration: true } : {}),
+			};
 
+			document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+			trackBrightGiftEvent('gift_generator_start', trackingContext);
+			loadingIndicator.classList.remove('hidden');
+			regenerateBtn.classList.add('hidden');
+			regenerateBtn.style.display = 'none';
+			hideShareSection();
+			resultsContainer.innerHTML = '';
+			lastResultSummary = getEmptyResultSummary();
+			startLoadingAnimation();
+
+			const retry = () => generateIdeas(inputs, isRegeneration);
 			try {
-				const response = await fetch('/api/generate', {
+				const response = await fetch('/api/generate/', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ recipient, interests, budget, styles: selectedStyles }),
+					body: JSON.stringify(inputs),
 				});
-				let errorMsg = 'Failed to get ideas.';
+				const payload = await response.json().catch(() => null);
 				if (!response.ok) {
-					try {
-						const err = await response.json();
-						errorMsg = err.error || errorMsg;
-					} catch {}
-					throw new Error(errorMsg);
+					throw new Error(typeof payload?.error === 'string' ? payload.error : 'Failed to get gift ideas.');
 				}
-					const { ideas } = await response.json();
-					if (Array.isArray(ideas) && ideas.length) {
-					lastResultSummary = summarizeGeneratorResults(ideas);
-					resultsContainer.innerHTML = renderIdeaCards(ideas);
+
+				const ideas = Array.isArray(payload?.ideas)
+					? payload.ideas.filter(idea => typeof idea?.link === 'string' && idea.link && idea.link !== '#')
+					: [];
+				if (!ideas.length) {
+					trackBrightGiftEvent('gift_generator_no_results', trackingContext);
+					showGeneratorError('We couldn’t put together a list of gifts. Please try again.', retry);
+					return;
+				}
+
+				lastInputs = inputs;
+				lastResultSummary = summarizeGeneratorResults(ideas);
+				resultsContainer.innerHTML = renderIdeaCards(ideas);
+				if (!isRegeneration) {
 					regenerateBtn.classList.remove('hidden');
 					regenerateBtn.style.display = '';
-					trackBrightGiftEvent('gift_generator_results_shown', {
-						...getGeneratorTrackingContext(recipient, interests, budget),
-						...lastResultSummary
-					});
-					// Show share section and update shareable content
-					showShareSection(ideas, recipient, interests, budget);
-				} else {
-					lastResultSummary = getEmptyResultSummary();
-					resultsContainer.innerHTML = `<p class="text-red-500 text-center" role="alert">No gift ideas found or failed to parse results. Please try again.</p>`;
-					regenerateBtn.classList.add('hidden');
-					regenerateBtn.style.display = 'none';
-					trackBrightGiftEvent('gift_generator_no_results', getGeneratorTrackingContext(recipient, interests, budget));
-					hideShareSection();
 				}
-				lastInputs = { recipient, interests, budget, styles: selectedStyles };
-				} catch (error) {
-					const errorMessage = error.message || "We're having trouble generating gift ideas right now. Please try again in a moment.";
-					trackBrightGiftEvent('gift_generator_error', {
-						...getGeneratorTrackingContext(recipient, interests, budget),
-						error_message: errorMessage.slice(0, 120)
-					});
-					resultsContainer.innerHTML = `
-					<div class="text-center" role="alert">
-						<div class="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-							<div class="flex items-center justify-center mb-3">
-								<svg class="w-6 h-6 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-								</svg>
-								<span class="text-red-800 font-semibold">Oops! Something went wrong</span>
-							</div>
-							<p class="text-red-700 text-sm">${errorMessage}</p>
-							<button onclick="location.reload()" class="mt-4 bg-[#FF6B6B] hover:bg-[#ff4c4c] text-white font-semibold py-2 px-4 rounded-full transition-colors text-sm">
-								Try Again
-							</button>
-						</div>
-					</div>`;
-				regenerateBtn.classList.add('hidden');
-				regenerateBtn.style.display = 'none';
+				trackBrightGiftEvent('gift_generator_results_shown', { ...trackingContext, ...lastResultSummary });
+				showShareSection(ideas, recipient, interests, budget);
+			} catch (error) {
+				const message = error instanceof Error ? error.message : 'Failed to get gift ideas.';
+				trackBrightGiftEvent('gift_generator_error', {
+					...trackingContext,
+					error_message: message.slice(0, 120),
+				});
+				showGeneratorError(message, retry);
 			} finally {
 				stopLoadingAnimation();
 				loadingIndicator.classList.add('hidden');
 			}
+		}
+
+		function showGeneratorError(message, retry) {
+			resultsContainer.innerHTML = `
+				<div class="col-span-full text-center">
+					<div class="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
+						<p class="text-red-700 text-sm" role="alert"></p>
+						<button type="button" class="mt-4 bg-[#FF6B6B] hover:bg-[#ff4c4c] text-white font-semibold py-2 px-4 rounded-full transition-colors text-sm">Try Again</button>
+					</div>
+				</div>`;
+			resultsContainer.querySelector('[role="alert"]').textContent = message;
+			resultsContainer.querySelector('button').addEventListener('click', retry);
+		}
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const formData = new FormData(form);
+			const recipient = formData.get('recipient');
+			const interests = formData.get('interests');
+			const budget = formData.get('budget');
+			if (!recipient || !interests || !budget) {
+				resultsContainer.innerHTML = '<p class="text-red-500 text-center" role="alert">Please fill in all required fields.</p>';
+				return;
+			}
+			void generateIdeas({ recipient, interests, budget, styles: [...selectedStyles] });
 		});
 
-			regenerateBtn.addEventListener('click', async () => {
-				if (!lastInputs.recipient) return;
-				// Scroll to results section before clearing results
-				document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
-				trackBrightGiftEvent('gift_generator_start', {
-					...getGeneratorTrackingContext(lastInputs.recipient, lastInputs.interests, lastInputs.budget),
-					is_regeneration: true
-				});
-				loadingIndicator.classList.remove('hidden');
-				resultsContainer.innerHTML = '';
-				startLoadingAnimation();
-			try {
-				const response = await fetch('/api/generate', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify(lastInputs),
-				});
-					if (!response.ok) throw new Error('Failed to get ideas.');
-					const { ideas } = await response.json();
-					lastResultSummary = summarizeGeneratorResults(ideas);
-					resultsContainer.innerHTML = renderIdeaCards(ideas);
-					regenerateBtn.classList.add('hidden');
-					regenerateBtn.style.display = 'none';
-					trackBrightGiftEvent('gift_generator_results_shown', {
-						...getGeneratorTrackingContext(lastInputs.recipient, lastInputs.interests, lastInputs.budget),
-						is_regeneration: true,
-						...lastResultSummary
-					});
-				} catch (error) {
-					const errorMessage = error.message || "We're having trouble generating gift ideas right now. Please try again in a moment.";
-					trackBrightGiftEvent('gift_generator_error', {
-						...getGeneratorTrackingContext(lastInputs.recipient, lastInputs.interests, lastInputs.budget),
-						is_regeneration: true,
-						error_message: errorMessage.slice(0, 120)
-					});
-					resultsContainer.innerHTML = `
-					<div class="text-center" role="alert">
-						<div class="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-							<div class="flex items-center justify-center mb-3">
-								<svg class="w-6 h-6 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-								</svg>
-								<span class="text-red-800 font-semibold">Oops! Something went wrong</span>
-							</div>
-							<p class="text-red-700 text-sm">${errorMessage}</p>
-							<button onclick="location.reload()" class="mt-4 bg-[#FF6B6B] hover:bg-[#ff4c4c] text-white font-semibold py-2 px-4 rounded-full transition-colors text-sm">
-								Try Again
-							</button>
-						</div>
-					</div>`;
-				regenerateBtn.classList.add('hidden');
-				regenerateBtn.style.display = 'none';
-			} finally {
-				loadingIndicator.classList.add('hidden');
-			}
+		regenerateBtn.addEventListener('click', () => {
+			if (lastInputs.recipient) void generateIdeas(lastInputs, true);
 		});
 
 				resultsContainer.addEventListener('click', (event) => {
@@ -1834,7 +1786,7 @@ const faqData = {
 						   data-product-name="${resultTitle}"
 						   data-retailer="afrofiliate"
 						   class="w-full bg-white hover:bg-gray-50 text-[#1C2E4A] font-bold py-3 px-6 rounded-full transition-colors font-poppins text-sm shadow text-center border-2 border-[#1C2E4A] hover:border-[#FF6B6B] flex items-center justify-center gap-2 whitespace-nowrap"
-						   aria-label="Shop ${idea.title} from Black-owned brand">
+						   aria-label="Shop ${resultTitle} from Black-owned brand">
 							<span>🌟</span>
 							<span>Shop ${getBrandName(afrofiliateIdea.link)}</span>
 						</a>
@@ -1871,7 +1823,7 @@ const faqData = {
 					   data-product-name="${resultTitle}"
 					   data-retailer="${getIdeaPartner(idea)}"
 					   class="w-full ${outlineStyle ? 'bg-white hover:bg-gray-50 text-[#1C2E4A] border-2 border-[#1C2E4A] hover:border-[#FF6B6B]' : 'bg-[#FF6B6B] hover:bg-[#ff4c4c] text-white'} font-bold py-3 rounded-full transition-colors font-poppins text-lg shadow text-center"
-					   aria-label="View ${idea.title} (${linkLabel})">
+					   aria-label="View ${resultTitle} (${linkLabel})">
 						${buttonText}
 					</a>
 				`;
@@ -1879,10 +1831,10 @@ const faqData = {
 
 			return `
 				<div class="flex flex-col items-center justify-between bg-[#A3E4DB] rounded-2xl shadow-lg p-6 min-h-[480px] transition-transform hover:-translate-y-1 hover:shadow-2xl animate-fade-in" role="listitem" data-result-position="${resultPosition}" data-result-partner="hybrid" data-result-hybrid="true" data-product-name="${resultTitle}">
-					${iconHtml || (idea.image ? `<img src="${idea.image}" alt="${idea.title} - Gift recommendation" class="h-40 w-full object-cover mb-4 rounded-xl shadow" loading="lazy">` : '')}
-					<h3 class="font-bold text-xl mb-2 font-poppins text-[#1C2E4A] text-center">${idea.title}</h3>
-					<p class="text-[#333] mb-3 font-inter text-sm text-center line-clamp-8 flex-grow">${idea.description}</p>
-					${idea.tag ? `<span class="inline-block bg-[#FFDE59] text-[#1C2E4A] text-xs font-semibold px-3 py-1 rounded-full mb-4 whitespace-nowrap">${idea.tag}</span>` : ''}
+					${iconHtml || (idea.image ? `<img src="${idea.image}" alt="${resultTitle} - Gift recommendation" class="h-40 w-full object-cover mb-4 rounded-xl shadow" loading="lazy">` : '')}
+					<h3 class="font-bold text-xl mb-2 font-poppins text-[#1C2E4A] text-center">${resultTitle}</h3>
+					<p class="text-[#333] mb-3 font-inter text-sm text-center line-clamp-8 flex-grow">${escapeAttr(idea.description)}</p>
+					${idea.tag ? `<span class="inline-block bg-[#FFDE59] text-[#1C2E4A] text-xs font-semibold px-3 py-1 rounded-full mb-4 whitespace-nowrap">${escapeAttr(idea.tag)}</span>` : ''}
 					${buttonHtml}
 				</div>
 			`;
@@ -1926,17 +1878,17 @@ const faqData = {
 				   data-product-name="${resultTitle}"
 				   data-retailer="${getIdeaPartner(idea)}"
 				   class="w-full ${outlineStyle ? 'bg-white hover:bg-gray-50 text-[#1C2E4A] border-2 border-[#1C2E4A] hover:border-[#FF6B6B]' : 'bg-[#FF6B6B] hover:bg-[#ff4c4c] text-white'} font-bold py-3 rounded-full transition-colors font-poppins text-lg shadow text-center"
-				   aria-label="View ${idea.title} (${linkLabel})">
+				   aria-label="View ${resultTitle} (${linkLabel})">
 					${buttonText}
 				</a>
 			`;
 
 			return `
 				<div class="flex flex-col items-center justify-between bg-[#A3E4DB] rounded-2xl shadow-lg p-6 min-h-[480px] transition-transform hover:-translate-y-1 hover:shadow-2xl animate-fade-in" role="listitem" data-result-position="${resultPosition}" data-result-partner="${getIdeaPartner(idea)}" data-result-hybrid="false" data-product-name="${resultTitle}">
-					${iconHtml || (idea.image ? `<img src="${idea.image}" alt="${idea.title} - Gift recommendation" class="h-40 w-full object-cover mb-4 rounded-xl shadow" loading="lazy">` : '')}
-					<h3 class="font-bold text-xl mb-2 font-poppins text-[#1C2E4A] text-center">${idea.title}</h3>
-					<p class="text-[#333] mb-3 font-inter text-sm text-center line-clamp-8 flex-grow">${idea.description}</p>
-					${idea.tag ? `<span class="inline-block bg-[#FFDE59] text-[#1C2E4A] text-xs font-semibold px-3 py-1 rounded-full mb-4 whitespace-nowrap">${idea.tag}</span>` : ''}
+					${iconHtml || (idea.image ? `<img src="${idea.image}" alt="${resultTitle} - Gift recommendation" class="h-40 w-full object-cover mb-4 rounded-xl shadow" loading="lazy">` : '')}
+					<h3 class="font-bold text-xl mb-2 font-poppins text-[#1C2E4A] text-center">${resultTitle}</h3>
+					<p class="text-[#333] mb-3 font-inter text-sm text-center line-clamp-8 flex-grow">${escapeAttr(idea.description)}</p>
+					${idea.tag ? `<span class="inline-block bg-[#FFDE59] text-[#1C2E4A] text-xs font-semibold px-3 py-1 rounded-full mb-4 whitespace-nowrap">${escapeAttr(idea.tag)}</span>` : ''}
 					${buttonHtml}
 				</div>
 			`;
